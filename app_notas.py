@@ -11,10 +11,7 @@ def registrar_ingreso():
     print(f"Nombre actualizado a: **{nuevo_nombre}**")
 
 def registrar_nota():
-    """
-    Función modificada: Permite indicar cuántas notas ingresar
-    y luego las solicita individualmente.
-    """
+    
     print("\n////Registrar Notas////")
     
     while True:
@@ -42,7 +39,17 @@ def registrar_nota():
             except ValueError:
                 print("Entrada inválida. Use un número.")
     
-    print(f"\Se registraron {cantidad} notas al estudiante.")
+    print(f"Se registraron {cantidad} notas al estudiante.")
+    
+def mostrar_notas():
+    print("\n////Detalle de Notas Registradas////")
+    notas = estudiante["notas"]
+    if not notas:
+        print("No hay notas registradas.")
+        return
+    print(f"Notas de **{estudiante['nombre']}** ({len(notas)} en total):")
+    for indice, nota in enumerate(notas):
+        print(f"  Nota #{indice + 1}: {nota:.2f}")
 
 
 def ver_promedio():
@@ -59,22 +66,22 @@ def ver_promedio():
     print(f"Notas registradas: {notas}")
     print(f"**Promedio: {promedio:.2f}**")
     print(f"Estado: **{estado}**")
-
 # Función Principal con el Menú
 def iniciar_aplicacion():
     opcion = ""
     print("¡Bienvenido al Sistema de Notas!")
     
-    while opcion != "4":
+    while opcion != "5":
         print("\n" + "="*30)
         print("    SISTEMA BÁSICO DE NOTAS")
         print("="*30)
-        print("1.Registrar Ingreso/Estudiante")
-        print("2.Registrar Nota")
-        print("3.Ver Promedio")
-        print("4.Salir")
+        print("1. Registrar Ingreso/Estudiante")
+        print("2. Registrar Nota")
+        print("3. Ver Promedio")
+        print("4. Mostrar notas registradas")
+        print("5. Salir")
         
-        opcion = input("Seleccione una opción (1-4): ")
+        opcion = input("Seleccione una opción (1-5): ")
         
         if opcion == '1':
             registrar_ingreso()
@@ -83,10 +90,14 @@ def iniciar_aplicacion():
         elif opcion == '3':
             ver_promedio()
         elif opcion == '4':
-            print("\¡Gracias por usar la aplicación!")
+            mostrar_notas()  # ¡Llamada a la nueva función!
+        elif opcion == '5':
+            print("¡Gracias por usar la aplicación!")
+            break
         else:
+            print("Opción no válida. Intente de nuevo.")
             print("Opción no válida. Intente de nuevo.")
 
 # Ejecutar la aplicación
-if __name__ == "__main__":
-    iniciar_aplicacion()
+
+iniciar_aplicacion()
